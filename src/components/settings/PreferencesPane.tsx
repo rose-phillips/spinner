@@ -8,6 +8,7 @@ import { usePreferenceStore } from "../stores/PreferenceStore";
 import RangeComponent from "./RangeComponent";
 
 import { useRef } from "react";
+import {PreferencesButton} from "./PreferencesButton";
 
 
 const PreferencesPaneComponent = () => {
@@ -93,12 +94,16 @@ const PreferencesPaneComponent = () => {
 
   return (
     <>
-      <button
-        onClick={(e) => openPreferencesModal(e)}
-        className="preferences-button"
-      >
-        <i className="fa-solid fa-sliders"></i> Preferences
-      </button>
+      {/*<button*/}
+      {/*  onClick={(e) => openPreferencesModal(e)}*/}
+      {/*  className="preferences-button"*/}
+      {/*>*/}
+      {/*  <i className="fa-solid fa-sliders"></i> Preferences*/}
+      {/*</button>*/}
+      <PreferencesButton
+          showText={true}
+          onOpen={openPreferencesModal}
+      />
       <dialog onClick={(e) => closePreferencesModal(e)} ref={dialogRef}>
         <div className="preferences-popup">
           <div className="sounds-container">

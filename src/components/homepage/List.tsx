@@ -4,6 +4,7 @@ import type { Item } from "./Home";
 import greggsLogo from '../../assets/images/greggs-no-text-small.png'
 
 import {usePreferenceStore} from "../stores/PreferenceStore";
+import {PreferencesButton} from "../settings/PreferencesButton";
 
 
 
@@ -99,6 +100,7 @@ function List({
                 >
                   X
                 </button>
+                <PreferencesButton showText={false} onOpen={() => {}} />
               </label>
             </div>
           ))}
