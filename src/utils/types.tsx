@@ -1,4 +1,3 @@
-import {useState} from "react";
 
 export interface SoundsInfo {
   value: string;
@@ -16,7 +15,8 @@ export interface Item {
   include: boolean;
   allScores: Scores;
   score: number;
-  active: boolean
+  active: boolean;
+  preferences?: UserPreferences;
 }
 
 export interface SpinnerSoundChoice {

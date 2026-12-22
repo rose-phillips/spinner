@@ -8,14 +8,15 @@ type Option = {
 	timeout?: number,
 }
 
-type SelectProps = {
-	defaultValue: string,
-	inputName: string,
-	options: Option[],
-	handleSelectChange: (option: Option) => void
-	preferenceChoice: string,
-	preferenceType: "sound" | "color",
-	colorCount?: "1" | "multi" | undefined
+interface SelectProps {
+	defaultValue: string;
+	inputName: string;
+	options: Option[];
+	handleSelectChange: (option: Option) => void;
+	preferenceChoice: string;
+	preferenceType: "sound" | "color";
+	colorCount?: "1" | "multi" | undefined;
+	spinnerThemeOverride?: { value: string; themeColors: string[] };
 }
 
 const SelectComponent = (props: SelectProps) => {
@@ -32,7 +33,7 @@ const SelectComponent = (props: SelectProps) => {
 			<br />
 			<div className="select-container">
 			<select
-				defaultValue={props.preferenceChoice}
+				value={props.preferenceChoice}
 				name={props.inputName}
 				id={props.inputName}
 				className="preferenceInput__select"
@@ -52,7 +53,7 @@ const SelectComponent = (props: SelectProps) => {
 			<div>
 			{
 				props.preferenceType === "color" ? 
-					<ColorSwatch colorCount={props.colorCount} /> :
+					<ColorSwatch colorCount={props.colorCount} spinnerThemeOverride={props.spinnerThemeOverride} /> :
 					<PlayButton soundType={props.inputName} currentSoundFromPref={props.preferenceChoice} />
 			}
 			</div>
