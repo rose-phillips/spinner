@@ -20,6 +20,46 @@
                 "id": "4",
                 "name": "SMB",
                 "value": "/sounds/victory-mario-series-hq-super-smash-bros.mp3"
+            },
+            {
+                "id": "5",
+                "name": "Sonic - Game over",
+                "value": "/sounds/sonic-game-over.mp3"
+            },
+            {
+                "id": "6",
+                "name": "HD2 - Mission Complete",
+                "value": "/sounds/hd2-mission-complete.mp3"
+            },
+            {
+                "id": "7",
+                "name": "Mario - Here we go",
+                "value": "/sounds/mario-64-here-we-go-voice.mp3"
+            },
+            {
+                "id": "8",
+                "name": "PVZ victory",
+                "value": "/sounds/plants-vs-zombies-victory-jingle.mp3"
+            },
+            {
+                "id": "9",
+                "name": "Wii gold",
+                "value": "/sounds/wii-sports-gold.wav"
+            },
+            {
+                "id": "10",
+                "name": "Yoshi Yoshi",
+                "value": "/sounds/yoshi-yoshi.wav"
+            },
+            {
+                "id": "11",
+                "name": "Yoshi Celebration",
+                "value": "/sounds/yoshi-celebrate.wav"
+            },
+            {
+                "id": "12",
+                "name": "Mario Wahoo",
+                "value": "/sounds/mario-wahooo.wav"
             }
         ]
     ,
@@ -99,6 +139,27 @@
             "value": "/sounds/viking-intro.mp3",
             "timeout": 10,
             "duration": 1.95
+        },
+        {
+            "id": "12",
+            "name": "Ancient Isle",
+            "value": "/sounds/ancient-isle.mp3",
+            "timeout": 10,
+            "duration": 2.54
+        },
+        {
+            "id": "13",
+            "name": "Grand Opening",
+            "value": "/sounds/grand-opening.mp3",
+            "timeout": 10,
+            "duration": 2.10
+        },
+        {
+            "id": "14",
+            "name": "Ancient Forest",
+            "value": "/sounds/shadow-of-the-ancient-forest.mp3",
+            "timeout": 10,
+            "duration": 2.5
         }
     ]
 }
