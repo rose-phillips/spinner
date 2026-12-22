@@ -1,4 +1,4 @@
-import {PreferenceStore} from "../../components/stores/PreferenceStore";
+import {PreferenceStore} from "../../utils/types";
 import soundList from "../../components/SoundFiles.json";
 
 /**

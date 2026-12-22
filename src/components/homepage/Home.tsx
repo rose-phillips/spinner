@@ -5,18 +5,9 @@ import WinnerPopup from "./WinnerPopup";
 import Confetti from "./Confetti";
 import Table from "../results table/Table";
 
-export interface Scores {
-  [year: number]: number[],
-}
+import {Item} from "../../utils/types"
 
-export interface Item {
-  id: string;
-  option: string;
-  include: boolean;
-  allScores: Scores;
-  score: number;
-  active: boolean
-}
+
 
 const Home = () => {
   const [list, setList] = useState<Item[]>(() => {
@@ -33,7 +24,7 @@ const Home = () => {
       const itemContainsThisYear =  thisYear in item.allScores;
       if (!itemContainsThisYear) {
         item.allScores[thisYear] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-      };
+      }
       for (const key in item.allScores) {
         const alreadyThere = allYears.includes(key);
         if (!alreadyThere) allYears.push(key)     
@@ -92,7 +83,7 @@ checkYears();
     //
     // creates an array of the one highest score per month
     const highestPerMonth: any = [];
-    allMonthScores.forEach((month, index) => {
+    allMonthScores.forEach((month) => {
       let max = Math.max(...month);
       highestPerMonth.push(max);
     });

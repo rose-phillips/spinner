@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
-import type { Item } from "./Home";
+import {Item} from "../../utils/types"
 import {usePreferenceStore} from "../stores/PreferenceStore";
 
 const Spinner = ({
@@ -28,7 +28,7 @@ const Spinner = ({
 	];
 	//
 	useEffect(() => {
-		setIncludeOnWheel(list.filter((item) => item.include === true));
+		setIncludeOnWheel(list.filter((item) => item.include));
 	}, [list]);
 	//
 
@@ -68,8 +68,26 @@ const Spinner = ({
 				prizeNumber={prizeNumber}
 				data={includeOnWheel.length > 0 ? includeOnWheel : tempList}
 				onStopSpinning={() => {
-					playSound(victorySoundRef,victorySoundAutoplay);
-					setWinner(includeOnWheel[prizeNumber]);
+					const winnerItem = includeOnWheel[prizeNumber];
+					const vSound = winnerItem.preferences?.victorySound ?? victorySound;
+					const vAutoplay = winnerItem.preferences?.victorySoundAutoplay ?? victorySoundAutoplay;
+
+					// Temporarily update audio source if it's different
+					if (victorySoundRef.current) {
+						const absoluteVSound = vSound ? new URL(vSound, window.location.origin).href : "";
+						if (victorySoundRef.current.src !== absoluteVSound) {
+							victorySoundRef.current.src = vSound || "";
+							victorySoundRef.current.oncanplaythrough = () => {
+								playSound(victorySoundRef, vAutoplay);
+								victorySoundRef.current!.oncanplaythrough = null;
+							};
+							victorySoundRef.current.load();
+						} else {
+							playSound(victorySoundRef, vAutoplay);
+						}
+					}
+
+					setWinner(winnerItem);
 					setMustSpin(false);
 					setOpen(true);
 					setIsExploding(true);

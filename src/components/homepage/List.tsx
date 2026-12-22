@@ -1,13 +1,13 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import type { Item } from "./Home";
+import type { Item, UserPreferences } from "../../utils/types";
 import greggsLogo from '../../assets/images/greggs-no-text-small.png'
 
 import {usePreferenceStore} from "../stores/PreferenceStore";
+import {PreferencesButton} from "../settings/PreferencesButton";
+import {PreferencesPane} from "../settings/PreferencesPane";
 
 
-
-  
 function List({
   list,
   setList,
@@ -23,6 +23,8 @@ function List({
   const itemNameRef = useRef<null | HTMLInputElement>(null);
 
   const {lastWinner} = usePreferenceStore(preferences => preferences);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [editingItem, setEditingItem] = useState<Item | undefined>(undefined);
 
 
   const handleAdd = (e: any) => {
@@ -74,6 +76,21 @@ function List({
       </span>
   }
 
+  const openModal = (e: React.MouseEvent, item?: Item) => {
+    e.preventDefault();
+    setEditingItem(item);
+    dialogRef.current?.showModal();
+  };
+
+  const handleItemPreferenceChange = (itemId: string, preferences: UserPreferences) => {
+    const newList = list?.map((item) => {
+      if (item.id === itemId) return { ...item, preferences };
+      else return item;
+    });
+    setList(newList);
+    setEditingItem(prev => prev?.id === itemId ? { ...prev, preferences } : prev);
+  };
+
   return (
     <>
       <div className="my-auto input-form mx-5">
@@ -83,7 +100,7 @@ function List({
         </form>
         {list &&
           list?.map((item) => (
-            <div key={item.option} className="mb-1">
+            <div key={item.id} className="mb-1">
               <label className="container" key={item.id}>
                 <input
                   key={item.id}
@@ -99,10 +116,18 @@ function List({
                 >
                   X
                 </button>
+                <PreferencesButton showText={false} onOpen={(e) => openModal(e, item)} />
               </label>
             </div>
           ))}
       </div>
+      {/* Render the pane once at the bottom of the component */}
+      <PreferencesPane
+        ref={dialogRef}
+        item={editingItem}
+        onItemPreferenceChange={handleItemPreferenceChange}
+        showOnlyVictorySound={true}
+      />
     </>
   );
 }

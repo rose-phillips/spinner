@@ -1,5 +1,5 @@
 import Popup from "reactjs-popup";
-import type { Item } from "./Home";
+import {Item} from "../../utils/types"
 import {usePreferenceStore} from "../stores/PreferenceStore";
 
 const WinnerPopup = ({
@@ -22,7 +22,7 @@ const WinnerPopup = ({
 
   const handleAddMonthlyScore = (id: string) => {
     const currentMonthIndex = new Date().getMonth();
-    const newList = list.map((item, index) => {
+    const newList = list.map((item) => {
       if (item.id === id) {
         const newMonthlyScores = item.allScores[thisYear].map((score, index) => {
           if (index === currentMonthIndex) {

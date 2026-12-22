@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Item } from "../homepage/Home";
+import {Item} from "../../utils/types"
 import EditDialog from "./EditDialog";
 export default function Table({
   list,

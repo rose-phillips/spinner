@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type{ Item } from "../homepage/Home";
+import {Item} from "../../utils/types"
 
 export default function EditDialog(
   {

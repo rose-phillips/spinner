@@ -1,8 +1,9 @@
 import {usePreferenceStore} from "../stores/PreferenceStore";
 
-const ColorSwatch = ({colorCount}:{colorCount: "1" | "multi" | undefined}) => {
+const ColorSwatch = ({colorCount, spinnerThemeOverride}:{colorCount: "1" | "multi" | undefined, spinnerThemeOverride?: { value: string; themeColors: string[] }}) => {
 
-  const {spinnerTheme} = usePreferenceStore(preferences => preferences);
+  const {spinnerTheme: globalSpinnerTheme} = usePreferenceStore(preferences => preferences);
+  const spinnerTheme = spinnerThemeOverride || globalSpinnerTheme;
 
 return (
   <div className="d-flex"> 
