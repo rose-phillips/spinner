@@ -22,7 +22,6 @@ const Header = () => {
           <h1 className="mx-auto my-3">{"<StandUpSpinner/>"}</h1>
         </Link>
 
-            <PreferencesPane />
           <PreferencesButton showText={true} onOpen={openModal} />
           <PreferencesPane ref={dialogRef} />
       </header>

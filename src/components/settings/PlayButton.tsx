@@ -1,6 +1,5 @@
 import React, {useRef, useState} from "react";
 import {usePreferenceStore} from "../stores/PreferenceStore";
-import {PreferenceStore} from "../../utils/types";
 import {camelCase} from "../../common/helpers/strings";
 
 interface IPlaybuttonProps {
@@ -14,7 +13,7 @@ export const PlayButton: React.FC<IPlaybuttonProps> = ({
 }) => {
     soundType = camelCase(soundType);
 
-    const soundChoice = usePreferenceStore((state: PreferenceStore) => currentSoundFromPref);
+    const soundChoice = usePreferenceStore(() => currentSoundFromPref);
     const soundRef = useRef<HTMLAudioElement>(null);
 
     const [isPlaying, setIsPlaying] = useState(false);
