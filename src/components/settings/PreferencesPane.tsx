@@ -7,14 +7,10 @@ import colors from "../Colors.json"
 import { usePreferenceStore } from "../stores/PreferenceStore";
 import RangeComponent from "./RangeComponent";
 
-import { useRef } from "react";
-import {PreferencesButton} from "./PreferencesButton";
+import {forwardRef, useRef} from "react";
 
 
-const PreferencesPaneComponent = () => {
-
-
-  const dialogRef = useRef<HTMLDialogElement>(null);
+export const PreferencesPane = forwardRef<HTMLDialogElement>((props, ref) => {
 
   const {
     setVictorySound,
@@ -79,32 +75,15 @@ const PreferencesPaneComponent = () => {
     });
   };
 
-  const openPreferencesModal = (e: any) => {
-    e.preventDefault();
-    if (dialogRef.current) {
-      dialogRef.current.showModal();
-    }
-  };
-
   const closePreferencesModal = (e: any) => {
-    if (e.target === dialogRef.current) {
-      dialogRef.current?.close();
+    if (e.target === (ref as React.MutableRefObject<HTMLDialogElement>).current) {
+      (ref as React.MutableRefObject<HTMLDialogElement>).current?.close();
     }
   };
 
   return (
     <>
-      {/*<button*/}
-      {/*  onClick={(e) => openPreferencesModal(e)}*/}
-      {/*  className="preferences-button"*/}
-      {/*>*/}
-      {/*  <i className="fa-solid fa-sliders"></i> Preferences*/}
-      {/*</button>*/}
-      <PreferencesButton
-          showText={true}
-          onOpen={openPreferencesModal}
-      />
-      <dialog onClick={(e) => closePreferencesModal(e)} ref={dialogRef}>
+      <dialog onClick={closePreferencesModal} ref={ref}>
         <div className="preferences-popup">
           <div className="sounds-container">
             <div className="sounds-inner-container">
@@ -179,6 +158,4 @@ const PreferencesPaneComponent = () => {
       </dialog>
     </>
   );
-};
-
-export default PreferencesPaneComponent;
+});

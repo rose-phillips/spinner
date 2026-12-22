@@ -1,14 +1,13 @@
 import { useRef, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
-import type { Item } from "./Home";
+import type { Item } from "../../utils/types";
 import greggsLogo from '../../assets/images/greggs-no-text-small.png'
 
 import {usePreferenceStore} from "../stores/PreferenceStore";
 import {PreferencesButton} from "../settings/PreferencesButton";
+import {PreferencesPane} from "../settings/PreferencesPane";
 
 
-
-  
 function List({
   list,
   setList,
@@ -24,6 +23,7 @@ function List({
   const itemNameRef = useRef<null | HTMLInputElement>(null);
 
   const {lastWinner} = usePreferenceStore(preferences => preferences);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
 
   const handleAdd = (e: any) => {
@@ -75,6 +75,11 @@ function List({
       </span>
   }
 
+  const openModal = (e: React.MouseEvent) => {
+    e.preventDefault();
+    dialogRef.current?.showModal();
+  };
+
   return (
     <>
       <div className="my-auto input-form mx-5">
@@ -100,11 +105,13 @@ function List({
                 >
                   X
                 </button>
-                <PreferencesButton showText={false} onOpen={() => {}} />
+                <PreferencesButton showText={false} onOpen={openModal} />
               </label>
             </div>
           ))}
       </div>
+      {/* Render the pane once at the bottom of the component */}
+      <PreferencesPane ref={dialogRef} />
     </>
   );
 }

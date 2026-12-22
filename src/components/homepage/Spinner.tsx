@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
-import type { Item } from "./Home";
+import {Item} from "../../utils/types"
 import {usePreferenceStore} from "../stores/PreferenceStore";
 
 const Spinner = ({

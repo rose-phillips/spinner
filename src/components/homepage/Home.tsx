@@ -5,18 +5,9 @@ import WinnerPopup from "./WinnerPopup";
 import Confetti from "./Confetti";
 import Table from "../results table/Table";
 
-export interface Scores {
-  [year: number]: number[],
-}
+import {Item} from "../../utils/types"
 
-export interface Item {
-  id: string;
-  option: string;
-  include: boolean;
-  allScores: Scores;
-  score: number;
-  active: boolean
-}
+
 
 const Home = () => {
   const [list, setList] = useState<Item[]>(() => {

@@ -1,5 +1,6 @@
 import React, {useRef, useState} from "react";
-import {PreferenceStore, usePreferenceStore} from "../stores/PreferenceStore";
+import {usePreferenceStore} from "../stores/PreferenceStore";
+import {PreferenceStore} from "../../utils/types";
 import {camelCase} from "../../common/helpers/strings";
 
 interface IPlaybuttonProps {

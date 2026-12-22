@@ -1,5 +1,5 @@
 import Popup from "reactjs-popup";
-import type { Item } from "./Home";
+import {Item} from "../../utils/types"
 import {usePreferenceStore} from "../stores/PreferenceStore";
 
 const WinnerPopup = ({
